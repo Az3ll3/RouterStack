@@ -27,27 +27,23 @@ If a router advertises or uses an iBGP route that the IGP in the middle doesn't 
 ### Step 1: eBGP established
 R2 learns `200.100.50.100/32` from R1 (next hop `1.1.1.1`).
 
-![Fig 1](./img/F1-eBGP-Established,-Route-Learned-from-AS-10.png)
+![Fig 1](./img/F1-eBGP-Established-Route-Learned-from-AS10.png)
 
 ### Step 2: Redistribute BGP into OSPF
-```
-router ospf 10
- redistribute bgp 20 subnets
- default-metric 1
-```
+
 R3 now sees `200.100.50.100` as an `O E2` route.
 
-![Fig 2](images/fig2.png)
+![Fig 2](./img/F2-Redistributing-BGP-into-OSPF.png)
 
 ### Step 3: Ping fails (0/5)
 R3 has a path to R1, but R1 has no path back to `2.1.1.0/24`. The debug on R1 shows the reply as `unroutable`.
 
-![Fig 3](images/fig3.png)
+![Fig 3](./img/F3-Return-Path-Failure.png)
 
 ### Step 4: Fix with bidirectional redistribution
 OSPF is redistributed into BGP on R2, so R1 learns the return route. Ping now succeeds (5/5).
 
-![Fig 4](images/fig4.png)
+![Fig 4](./img/F4-Bidirectional-Redistribution-Fix.png)
 
 ### All four ways to fix the return path
 1. Default route on R1 pointing to R2
@@ -66,7 +62,7 @@ OSPF is redistributed into BGP on R2, so R1 learns the return route. Ping now su
 ### Problem 1: Route received but not best
 R3 has `200.100.50.100/32` marked `* i` (valid, not best). The next hop `1.1.1.1` is unreachable inside AS 20, because the R1-R2 link isn't in OSPF.
 
-![Fig 5](images/fig5.png)
+![Fig 5](./img/F5-iBGP-Route-Received-but-Not-Best.png)
 
 ### Problem 2: Blackholing
 Fixed with `no synchronization`, so the route isn't blocked waiting on the IGP.
@@ -74,22 +70,16 @@ Fixed with `no synchronization`, so the route isn't blocked waiting on the IGP.
 > Note: modern IOS has synchronization disabled by default. This is safe here because R4 isn't a transit router for this traffic.
 
 ### Fix A (static): `next-hop-self`
-```
-router bgp 20
- neighbor 2.1.1.2 next-hop-self
-```
+
 R2 now advertises itself (`2.1.1.1`) as the next hop. R3 sees `*>i` and the ping succeeds.
 
-![Fig 6](images/fig6.png)
+![Fig 6](./img/F6-Static-Fix.png)
 
 ### Fix B (dynamic): advertise the external link into OSPF
-```
-router ospf 10
- network 1.1.1.0 0.0.0.255 area 1
-```
+
 R3 can now reach `1.1.1.1` through OSPF, so the original next hop works. Route is `*>i` and ping succeeds.
 
-![Fig 7](images/fig7.png)
+![Fig 7](./img/F7-Dynamic-Fix-Advertise-the-External-Link-into-OSPF.png)
 
 ---
 
