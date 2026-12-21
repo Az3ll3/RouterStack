@@ -1,6 +1,6 @@
 # L01: BGP Redistribution, Next-Hop & Blackholing
 ## Topology
-![TOPOLOGY](/BGP/Topology.png)
+![TOPOLOGY](/BGP/NETWORK-DIAGRAM.png)
 
 ---
 
