@@ -1,4 +1,11 @@
 # L01: BGP Redistribution, Next-Hop & Blackholing
+
+## Skills
+
+`BGP` `eBGP` `iBGP` `OSPF` `Route Redistribution` `Next-Hop-Self` `BGP Synchronization` `BGP Blackholing` `Static Routing` `Return-Path Troubleshooting` `BGP Debugging`
+
+---
+
 ## Topology
 ![TOPOLOGY](/BGP/NETWORK-DIAGRAM.png)
 
