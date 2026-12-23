@@ -1,4 +1,4 @@
-# L01: BGP Redistribution, Next-Hop & Blackholing
+# BGP Redistribution, Next-Hop & Blackholing
 
 ## Skills
 
