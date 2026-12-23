@@ -1,4 +1,4 @@
-# L01: DHCPv4 Server & Relay Agent over OSPF
+# DHCPv4 Server & Relay Agent over OSPF
 
 ## Skills
  
