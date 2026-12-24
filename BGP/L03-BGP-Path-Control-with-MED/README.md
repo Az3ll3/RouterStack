@@ -1,4 +1,4 @@
-# L0X: BGP Path Control with MED
+# L03: BGP Path Control with MED
 
 ## Skills
 `BGP` `MED` `Route-Maps` `ACLs` `Dual-Homing` `Path Selection` `EVE-NG`
