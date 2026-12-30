@@ -1,5 +1,8 @@
 # RouteStack
 
+`Enterprise Routing` `Service Provider Networking` `BGP Path Engineering` `MPLS L3VPN` `OSPF` `EIGRP` `Route Redistribution` `Traffic Engineering` `IPv4 & IPv6` `IP Services` `Network Troubleshooting` `Cisco IOS` `EVE-NG`
+
+**11 routing projects. Edge to core. Every one with proof.**
 
 | Lab | What I did |
 |---|---|
