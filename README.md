@@ -17,18 +17,6 @@
 | [**Stateful DHCPv6**](IPV6/Stateful-DHCPv6) | IPv6 addressing through a relay |
 | [**SLAAC**](IPV6/SLAAC) | Stateless IPv6 addressing |
 
-## Structure
- 
-```text
-RouterStack/
-├── BGP/              L01 to L04
-├── MPLS/
-├── OSPF/
-├── EIGRP/
-├── Redistribution/
-├── DHCPv4/
-└── IPV6/             SLAAC, Stateful-DHCPv6
-```
  
 Each project: **topology → configs → proof.**
  
